@@ -33,11 +33,16 @@ if (routes.length !== 2 || !routes.some((route) => route.path === '/blue/api') |
   throw new Error('Host UI 路由未注册')
 }
 
-function callApi(payload) {
+function callApi(payload, headerOverride) {
   return new Promise((resolve, reject) => {
     const req = new PassThrough()
     req.method = 'POST'
-    req.headers = { origin: 'http://127.0.0.1:51074', host: '127.0.0.1:51074' }
+    req.headers = Object.assign({
+      origin: 'http://127.0.0.1:51074',
+      host: '127.0.0.1:51074',
+      'sec-fetch-site': 'same-origin',
+      'x-blue-console': '1',
+    }, headerOverride || {})
     req.socket = { remoteAddress: '127.0.0.1' }
     let status = 0
     const res = {
@@ -50,6 +55,15 @@ function callApi(payload) {
     req.end(JSON.stringify(payload))
   })
 }
+
+const rebind = await callApi({ op: 'overview', session: 'S1' }, { host: 'evil.example:51074', origin: 'http://evil.example:51074' })
+if (rebind.status !== 403) throw new Error('DNS rebinding 应被拒绝')
+const badOrigin = await callApi({ op: 'overview', session: 'S1' }, { origin: 'http://evil.example' })
+if (badOrigin.status !== 403) throw new Error('跨站 Origin 应被拒绝')
+const noHeader = await callApi({ op: 'overview', session: 'S1' }, { 'x-blue-console': '' })
+if (noHeader.status !== 403) throw new Error('缺少控制台头应被拒绝')
+const crossSite = await callApi({ op: 'overview', session: 'S1' }, { 'sec-fetch-site': 'cross-site' })
+if (crossSite.status !== 403) throw new Error('跨站 fetch 应被拒绝')
 
 const overview = await callApi({ op: 'overview', session: 'S1' })
 if (overview.status !== 200 || !overview.body.ok || overview.body.engagement.name !== '控制台测试') {

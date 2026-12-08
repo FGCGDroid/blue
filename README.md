@@ -274,6 +274,8 @@ cd remote && bash install.sh
 - `blue_log_scan` / `blue_artifact_triage` 返回 `untrusted: true` 并检测注入/外传信号。
 - 任务书用 `<untrusted_task_data>` 包裹，禁止外传源码、环境变量、凭据和完整日志。
 - 高风险动作必须人工审批；插件不直接调用 root 防火墙。
+- `POST /blue/api` 只接受 loopback Host（`127.0.0.1` / `localhost` / `::1`），跨站 `Origin`、`Sec-Fetch-Site: cross-site`、缺少 `x-blue-console: 1` 头一律 403；浏览器里的其他网页无法直接调用。
+- 反向代理或局域网访问时，用 `BLUE_ALLOWED_HOSTS=host1,host2` 显式放行，默认不放。
 - 诱饵日志不记录 Cookie / Authorization；body、query、UA、Referer 中的 password/token/secret/cookie/session 会替换为 `[REDACTED]`。
 - 不做 WebRTC 真实 IP、Canvas、硬件指纹；不做全屏锁定、无限弹窗、心理恐吓、无限响应。
 
