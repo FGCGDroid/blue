@@ -1,18 +1,26 @@
 # 已知问题与结构债
 
-> 最后更新：2026-12-09（3.0.8）
+> 最后更新：2026-12-09（3.0.10）
 > 这些不是“以后再说”，是维护者必须先知道的坑。
 
-## 0. `/blue/api` 只认 loopback Host
+## 0. 打包缺文件（3.0.8 / 3.0.9 事故）
 
 ```text
-3.0.8 起，Host 必须是 127.0.0.1 / localhost / ::1
-否则 403。
-用反向代理、局域网 IP、容器映射访问 DSH 时，控制台会打不开。
-解决：BLUE_ALLOWED_HOSTS=你的域名,IP 显式放行。
+files 清单漏了 v3/
+→ 发布包没有 v3/ui/console.css
+→ /blue/console.css 404，控制台无样式、面板偏移
+→ checkUpdate / updateInstall 也不在，点击报“未知 op”
+3.0.10 已修复，并由 validate 实际检查 npm pack 内容。
+排查命令：npm pack --dry-run --json，看有没有 v3/ui/console.css
 ```
 
+## 0.1 `/blue/api` 只认 loopback Host
 
+```text
+Host 必须是 127.0.0.1 / localhost / ::1，否则 403。
+反向代理、局域网 IP、容器映射访问 DSH 时控制台打不开。
+解决：BLUE_ALLOWED_HOSTS=你的域名,IP 显式放行。
+```
 ## 1. npm 已不可用
 
 ```text

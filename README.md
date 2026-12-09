@@ -10,12 +10,12 @@
 > 本仓库是蓝队编排、事实记录与辅助研判的工程实现，**不包含攻击、漏洞利用或未授权探测代码**。
 > 使用者必须自行确保对目标拥有书面授权，并遵守比赛规则与当地法律。
 
-> 📌 **项目状态**：3.0 已完成并发布（当前 `3.0.9`）。作者进入休息期，维护暂停：Issue / PR 可能延迟处理，不再承诺版本节奏。
+> 📌 **项目状态**：3.0 已完成并发布（当前 `3.0.10`）。作者进入休息期，维护暂停：Issue / PR 可能延迟处理，不再承诺版本节奏。
 > 4.0 只有概念稿，不立项、不排期，见 [`docs/4.0/concept.md`](docs/4.0/concept.md)。
 
 **66 个 `blue_*` 工具 · 随包 DSH 原生技能 · 6 个执行角色 · 控制台多页签 · 本机 SQLite 事实库**
 
-> ✅ 当前稳定版：`3.0.9`（2026-12-09）
+> ✅ 当前稳定版：`3.0.10`（2026-12-09）
 > 分发方式：GitHub Release + jsDelivr（npm 已停用，见下方说明）。
 > 2.0 升级：按「从 2.0 升级」操作，首次启动自动迁移 `blue.db`，迁移前自动备份。
 > DSH 兼容：最低 `0.2.1-rc.1`，当前验证 `0.2.2-rc.5`；详见 `docs/compatibility.md`。
@@ -32,13 +32,13 @@
 
 ```sh
 dsh plugin --profile desktop add \
-  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.9/releases/dsh-blue-team-mode-3.0.9.tgz
+  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.10/releases/dsh-blue-team-mode-3.0.10.tgz
 ```
 
 或从 [Releases](https://github.com/FGCGDroid/blue/releases) 下载 tgz 后本地安装：
 
 ```sh
-dsh plugin --profile desktop add ./dsh-blue-team-mode-3.0.9.tgz
+dsh plugin --profile desktop add ./dsh-blue-team-mode-3.0.10.tgz
 ```
 
 装完**重启一次 `dsh web`**，在助手栏选择预设 **蓝队防御模式**。
@@ -53,7 +53,7 @@ cp -r "$DSH_HOME/blue" "$DSH_HOME/blue.backup.$(date +%s)"
 
 # 2. 安装 3.x
 dsh plugin --profile desktop add \
-  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.9/releases/dsh-blue-team-mode-3.0.9.tgz
+  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.10/releases/dsh-blue-team-mode-3.0.10.tgz
 
 # 3. 启动 dsh web
 ```
@@ -93,7 +93,7 @@ node node_modules/dsh-blue-team-mode/scripts/rollback-v3.mjs
 
 ```sh
 dsh plugin --profile desktop add \
-  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.9/releases/dsh-blue-team-mode-3.0.9.tgz
+  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.10/releases/dsh-blue-team-mode-3.0.10.tgz
 # 装完重启一次 dsh web
 ```
 
@@ -353,6 +353,73 @@ $DSH_HOME/blue/
 - 贡献指南：[CONTRIBUTING.md](CONTRIBUTING.md)
 
 发版流程、测试命令和目录结构见开发说明。
+
+---
+
+## 事故记录：3.0.8 / 3.0.9 打包缺陷
+
+如实记录，不隐藏。
+
+### 现象
+
+```text
+更新到 3.0.8 / 3.0.9 后：
+  右侧控制台变形、整体偏移、内容超出屏幕
+  点「检查更新」提示：未知 op：checkUpdate
+```
+
+### 原因
+
+```text
+1. package.json 的 files 清单漏了 v3/
+   → 发布包里没有 v3/ui/console.css
+   → /blue/console.css 404
+   → 控制台没有样式，面板退化成普通 div
+
+2. checkUpdate / updateInstall 只实现在 v3/ui/host-api.js
+   → v3 没打包，这两个 op 不存在
+   → 2.0 的 lib/ui.js 没有实现
+```
+
+```text
+3.0.7 的包里有 v3，所以从 3.0.7 更新到 3.0.8 才开始出问题
+```
+
+### 为什么没提前发现
+
+```text
+现有测试直接 import 源码
+测的是仓库，不是 npm 打出来的包
+包里缺文件，测试仍然全绿
+```
+
+### 修复（3.0.10）
+
+```text
+- files 恢复 v3/
+- lib/ui.js 主动注册 /blue/console.css
+- lib/ui.js 补齐 checkUpdate / updateInstall
+- 停靠改 position:fixed，外框强制拉回视口
+- 宽度上限 62% 窗口
+- 更新按 DSH_PROFILE 安装
+- 去掉误加进 dependencies 的 postject
+```
+
+### 防止再犯
+
+```text
+scripts/validate.mjs 现在会实际执行 npm pack --dry-run
+断言包里必须包含 v3/ui/console.css、lib/ui.js 等运行时文件
+且不得包含 node_modules
+```
+
+### 影响范围
+
+```text
+受影响：3.0.8、3.0.9
+不受影响：3.0.7 及更早
+修复版本：3.0.10
+```
 
 ---
 
