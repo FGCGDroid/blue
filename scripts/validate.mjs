@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { spawnSync } from 'node:child_process'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const failures = []
@@ -107,6 +108,52 @@ check(pkg.dsh?.client?.platform === 'web', 'package.json 声明 web client')
 check(existsSync(join(root, 'lib/client.js')), 'client.js 存在')
 check(readFileSync(join(root, 'lib/client.js'), 'utf8').includes('__ModuleLoader__'), 'client.js 使用客户端模块格式')
 check(existsSync(join(root, 'lib/ui.js')), 'ui.js 存在')
+
+// 打包内容校验：源码对了不算数，发出去的 tgz 必须带齐运行时文件。
+const uiText = readFileSync(join(root, 'lib/ui.js'), 'utf8')
+check(pkg.files.includes('v3'), 'package.json files 含 v3')
+check(!pkg.dependencies || Object.keys(pkg.dependencies).length === 0, 'package.json 无运行时依赖')
+check(uiText.includes('registerConsoleCss'), 'ui.js 注册 /blue/console.css')
+check(uiText.includes("op === 'checkUpdate'"), 'ui.js 实现 checkUpdate')
+check(uiText.includes("op === 'updateInstall'"), 'ui.js 实现 updateInstall')
+
+function packedFiles() {
+  const args = ['pack', '--dry-run', '--json', '--ignore-scripts']
+  const command = process.platform === 'win32' ? 'cmd' : 'npm'
+  const argv = process.platform === 'win32' ? ['/d', '/s', '/c', 'npm ' + args.join(' ')] : args
+  const result = spawnSync(command, argv, {
+    cwd: root,
+    encoding: 'utf8',
+    timeout: 120000,
+  })
+  if (result.status !== 0) return null
+  try {
+    const data = JSON.parse(result.stdout)
+    return data[0].files.map((file) => file.path)
+  } catch {
+    return null
+  }
+}
+
+const files = packedFiles()
+if (files === null) {
+  console.warn('! npm pack 不可用，跳过打包内容校验')
+} else {
+  const required = [
+    'v3/ui/console.css',
+    'v3/ui/console-css.js',
+    'lib/ui.js',
+    'lib/client.js',
+    'lib/index.js',
+    'cordis.patch.yml',
+    'presets/blue/agent.cordis.yml',
+  ]
+  for (const path of required) {
+    check(files.includes(path), '打包包含 ' + path)
+  }
+  check(!files.some((path) => path.startsWith('node_modules/')), '打包不含 node_modules')
+}
+
 
 if (failures.length > 0) {
   console.error('\n校验失败：' + failures.length + ' 项')

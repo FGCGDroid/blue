@@ -30,7 +30,7 @@ const ctx = {
   get(name) { return name === 'blueTeamMode' ? { version: '1.0.0', skills: 16, root } : undefined },
 }
 applyHost(ctx)
-if (routes.length !== 2 || !routes.some((route) => route.path === '/blue/api') || !routes.some((route) => route.path === '/blue/otlp/v1/logs')) {
+if (!routes.some((route) => route.path === '/blue/api') || !routes.some((route) => route.path === '/blue/otlp/v1/logs') || !routes.some((route) => route.path === '/blue/console.css')) {
   throw new Error('Host UI 路由未注册')
 }
 
@@ -52,7 +52,7 @@ function callApi(payload, headerOverride) {
         try { resolve({ status, body: JSON.parse(String(chunk ?? '')) }) } catch (error) { reject(error) }
       },
     }
-    routes[0].handler(req, res).catch(reject)
+    routes.find((route) => route.path === '/blue/api').handler(req, res).catch(reject)
     req.end(JSON.stringify(payload))
   })
 }
