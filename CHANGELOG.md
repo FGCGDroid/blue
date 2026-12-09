@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.9 — 2026-12-09
+
+### Fixed
+
+- 修复 3.0.8 误把 `postject` 写进 `dependencies`：插件无运行时依赖，安装不再尝试拉取它。
+- `/blue/api` 兼容旧版前端缓存：无自定义头时，同时满足同源 Origin 与 `Sec-Fetch-Site: same-origin` 也放行；跨站与 DNS rebinding 仍拒绝。
+- 控制台停靠宽度按窗口收敛（最大 62%），窗口缩放时自动回夹，避免面板超出屏幕。
+
 ## 3.0.8 — 2026-12-09
 
 ### Fixed
