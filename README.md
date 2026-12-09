@@ -87,8 +87,7 @@ node node_modules/dsh-blue-team-mode/scripts/rollback-v3.mjs
 > 前置：DSH 能正常 `dsh web` 启动；Node.js ≥ 22.13（依赖内置 `node:sqlite`）。
 > 建议跑在专用的演练机、Docker 或虚拟机里，不要直接跑在存有生产密钥的宿主机账户下。
 
-<details>
-<summary>从 tarball 安装 / 从源码安装（开发者）</summary>
+### 从 tarball 安装 / 从源码安装（开发者）
 
 **从 GitHub Release 安装指定版本**：
 
@@ -102,7 +101,7 @@ dsh plugin --profile desktop add \
 
 ```sh
 npm pack --pack-destination dist
-dsh plugin --profile desktop add ./dist/dsh-blue-team-mode-1.5.2.tgz
+dsh plugin --profile desktop add ./dist/dsh-blue-team-mode-3.0.10.tgz
 ```
 
 **从源码目录安装**：
@@ -112,8 +111,6 @@ dsh plugin --profile desktop add .
 ```
 
 源码模式修改后需要重新 `add` 或重启，npm 安装的副本不会自动跟着源码变。
-
-</details>
 
 ---
 
