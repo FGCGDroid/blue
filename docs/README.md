@@ -1,6 +1,6 @@
 # 文档索引
 
-> 当前版本：**3.0.7**（2026-11-26）
+> 当前版本：**3.0.8**（2026-12-09，待发布）；稳定版 **3.0.7**（2026-11-26）
 > 3.0 已正式发布，`docs/3.0/` 下的立项、路线图属于历史记录，保留作决策依据。
 
 ## 先读
@@ -14,6 +14,19 @@ docs/state-machines.md    任务/案件/诱饵/响应/告警状态迁移
 docs/development.md       开发环境、目录、测试
 docs/known-issues.md      已知坑与结构债（当前）
 docs/release.md           3.0 发版流程（npm 已停用）
+```
+
+## 远程防控
+
+```text
+remote/README.md            远程防控完整手册
+docs/client-tutorial.md     客户端安装与使用
+docs/integrations-tutorial.md  外部接入（Kuma / Wazuh / Grafana / Webhook）
+docs/manual.md              上述两份合并版
+docs/dujiaoka-deploy.md     用独角数卡卖卡密
+docs/reproduce-plugin.md    插件复刻清单
+docs/reproduce-stack.md     站点与防御栈复刻清单
+docs/vuln-inventory.md      已披露漏洞交叉核对
 ```
 
 ## 3.0 相关

@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.0.8 — 2026-12-09（待发布）
+
+### Fixed
+
+- `/blue/api` 加固：只接受 loopback Host，拒绝跨站 Origin、`Sec-Fetch-Site: cross-site` 和缺少 `x-blue-console: 1` 的请求，封堵 DNS rebinding 与跨站调用。
+- 反向代理或局域网访问可用 `BLUE_ALLOWED_HOSTS` 显式放行。
+
+### Added
+
+- 独立远程防控 `remote/`：SSH 采集、决策层、dry-run、agent 执行、安全大屏、CrowdSec / Uptime Kuma / Webhook 接入、多渠道通知、本地 AI 研判。
+- `agent-kit/`：被控机执行端（nft / fail2ban / CrowdSec）。
+- 客户端 `client/`：Electron 设置页 + 大屏，支持离线卡密与服务端核销两种模式。
+- 授权服务 `seller/license-api.mjs`：卡密生成、激活、在线校验、作废。
+- 文档：`docs/client-tutorial.md`、`docs/integrations-tutorial.md`、`docs/manual.md`、`docs/dujiaoka-deploy.md`、`docs/reproduce-plugin.md`、`docs/reproduce-stack.md`、`docs/vuln-inventory.md`。
+
 ## 3.0.7 — 2026-11-25（更新检查加速）
 
 ### Added
