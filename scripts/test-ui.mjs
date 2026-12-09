@@ -61,8 +61,10 @@ const rebind = await callApi({ op: 'overview', session: 'S1' }, { host: 'evil.ex
 if (rebind.status !== 403) throw new Error('DNS rebinding 应被拒绝')
 const badOrigin = await callApi({ op: 'overview', session: 'S1' }, { origin: 'http://evil.example' })
 if (badOrigin.status !== 403) throw new Error('跨站 Origin 应被拒绝')
-const noHeader = await callApi({ op: 'overview', session: 'S1' }, { 'x-blue-console': '' })
-if (noHeader.status !== 403) throw new Error('缺少控制台头应被拒绝')
+const noHeader = await callApi({ op: 'overview', session: 'S1' }, { 'x-blue-console': '', origin: '', 'sec-fetch-site': '' })
+if (noHeader.status !== 403) throw new Error('缺少控制台头且无同源信号应被拒绝')
+const legacyClient = await callApi({ op: 'overview', session: 'S1' }, { 'x-blue-console': '' })
+if (legacyClient.status !== 200) throw new Error('旧版同源前端应兼容')
 const crossSite = await callApi({ op: 'overview', session: 'S1' }, { 'sec-fetch-site': 'cross-site' })
 if (crossSite.status !== 403) throw new Error('跨站 fetch 应被拒绝')
 

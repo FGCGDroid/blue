@@ -1,7 +1,7 @@
 :root{--bt-dock-w:680px;--bt-accent:#4f8cff;--bt-cyan:#22d3ee}
 /* 独立右侧面板：shell.overlay 常驻。 */
 .bt-dock{position:absolute;top:var(--dsh-frame-chrome-top,var(--dsh-frame-top-clearance,var(--dsh-windows-titlebar-height,0px)));
-  right:0;bottom:0;z-index:20;display:flex;flex-direction:column;width:var(--bt-dock-w);
+  right:0;bottom:0;z-index:20;display:flex;flex-direction:column;width:var(--bt-dock-w);max-width:100vw;
   background:var(--dsw-alias-bg-layer-1);border-left:1px solid rgba(90,140,255,.35);
   box-shadow:-24px 0 60px -40px rgba(0,0,0,.9),-1px 0 0 rgba(90,140,255,.25);
   pointer-events:auto;overflow:hidden;transition:transform .18s ease,opacity .18s ease}

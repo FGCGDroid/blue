@@ -10,12 +10,12 @@
 > 本仓库是蓝队编排、事实记录与辅助研判的工程实现，**不包含攻击、漏洞利用或未授权探测代码**。
 > 使用者必须自行确保对目标拥有书面授权，并遵守比赛规则与当地法律。
 
-> 📌 **项目状态**：3.0 已完成并发布（当前 `3.0.8`）。作者进入休息期，维护暂停：Issue / PR 可能延迟处理，不再承诺版本节奏。
+> 📌 **项目状态**：3.0 已完成并发布（当前 `3.0.9`）。作者进入休息期，维护暂停：Issue / PR 可能延迟处理，不再承诺版本节奏。
 > 4.0 只有概念稿，不立项、不排期，见 [`docs/4.0/concept.md`](docs/4.0/concept.md)。
 
 **66 个 `blue_*` 工具 · 随包 DSH 原生技能 · 6 个执行角色 · 控制台多页签 · 本机 SQLite 事实库**
 
-> ✅ 当前稳定版：`3.0.8`（2026-12-09）
+> ✅ 当前稳定版：`3.0.9`（2026-12-09）
 > 分发方式：GitHub Release + jsDelivr（npm 已停用，见下方说明）。
 > 2.0 升级：按「从 2.0 升级」操作，首次启动自动迁移 `blue.db`，迁移前自动备份。
 > DSH 兼容：最低 `0.2.1-rc.1`，当前验证 `0.2.2-rc.5`；详见 `docs/compatibility.md`。
@@ -32,13 +32,13 @@
 
 ```sh
 dsh plugin --profile desktop add \
-  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.8/releases/dsh-blue-team-mode-3.0.8.tgz
+  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.9/releases/dsh-blue-team-mode-3.0.9.tgz
 ```
 
 或从 [Releases](https://github.com/FGCGDroid/blue/releases) 下载 tgz 后本地安装：
 
 ```sh
-dsh plugin --profile desktop add ./dsh-blue-team-mode-3.0.8.tgz
+dsh plugin --profile desktop add ./dsh-blue-team-mode-3.0.9.tgz
 ```
 
 装完**重启一次 `dsh web`**，在助手栏选择预设 **蓝队防御模式**。
@@ -53,7 +53,7 @@ cp -r "$DSH_HOME/blue" "$DSH_HOME/blue.backup.$(date +%s)"
 
 # 2. 安装 3.x
 dsh plugin --profile desktop add \
-  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.8/releases/dsh-blue-team-mode-3.0.8.tgz
+  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.9/releases/dsh-blue-team-mode-3.0.9.tgz
 
 # 3. 启动 dsh web
 ```
@@ -93,7 +93,7 @@ node node_modules/dsh-blue-team-mode/scripts/rollback-v3.mjs
 
 ```sh
 dsh plugin --profile desktop add \
-  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.8/releases/dsh-blue-team-mode-3.0.8.tgz
+  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.9/releases/dsh-blue-team-mode-3.0.9.tgz
 # 装完重启一次 dsh web
 ```
 
