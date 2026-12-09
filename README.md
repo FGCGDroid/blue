@@ -80,6 +80,14 @@
 
 ---
 
+## 操作演示
+
+![界面演示](docs/demo.gif)
+
+*控制台与全屏的界面预览（非交互录制）*
+
+---
+
 ## 快速开始
 
 ```sh
@@ -262,6 +270,25 @@ $DSH_HOME/blue/
 受影响：3.0.8、3.0.9
 不受影响：3.0.7 及更早
 修复版本：3.0.10
+```
+
+---
+
+## Star History
+
+<a href="https://star-history.com/#FGCGDroid/blue&Date">
+  <img src="https://api.star-history.com/svg?repos=FGCGDroid/blue&type=Date&theme=dark" alt="Star History" width="100%" />
+</a>
+
+## 贡献者
+
+<a href="https://github.com/FGCGDroid/blue/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=FGCGDroid/blue" alt="贡献者" />
+</a>
+
+```text
+欢迎提交 Issue / PR。
+安全问题请走 SECURITY.md，不要公开贴利用细节。
 ```
 
 ---
