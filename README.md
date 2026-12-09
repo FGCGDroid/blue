@@ -1,4 +1,4 @@
-![DSH BlueTeam](docs/banner.svg)
+![DSH BlueTeam](docs/banner.png)
 
 # DSH BlueTeam 模式
 
@@ -188,7 +188,7 @@ dsh plugin --profile desktop add .
 
 ## 工作原理
 
-![架构](docs/architecture.svg)
+![架构](docs/architecture.png)
 
 ```text
 主会话指挥 → 六个角色执行 → blue_* 工具落库 → 控制台 / 报告 / 审批闸
