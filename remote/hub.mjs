@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 import { createServer } from 'node:http'
 import { collectHost } from './collect.mjs'
@@ -7,7 +8,7 @@ import { deployWeb } from './webdefend.mjs'
 import { triage } from './ai.mjs'
 import { verifyCard, loadWhitelist, addWhitelist } from './license.mjs'
 
-const CONFIG_PATH = process.env.HUB_CONFIG || new URL('./config.json', import.meta.url).pathname
+const CONFIG_PATH = process.env.HUB_CONFIG || fileURLToPath(new URL('./config.json', import.meta.url))
 function loadConfig() {
   if (!existsSync(CONFIG_PATH)) throw new Error('缺少配置文件 ' + CONFIG_PATH)
   return JSON.parse(readFileSync(CONFIG_PATH, 'utf8'))
@@ -157,6 +158,34 @@ async function raise(host, kind, message) {
 }
 
 const thresholds = Object.assign({ load: 4, disk: 85, e5: 20, authDelta: 20, banDelta: 30 }, cfg.thresholds || {})
+let LIC_OK = true
+let licFailStreak = 0
+async function verifyOnline() {
+  const l = cfg.license
+  if (!l || l.mode !== 'server' || !l.serverUrl || !l.token) return
+  try {
+    const res = await fetch(l.serverUrl.replace(/\/$/, '') + '/verify', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ token: l.token, ip: l.selfIp }),
+      signal: AbortSignal.timeout(8000),
+    })
+    const j = await res.json().catch(() => ({}))
+    if (j.ok === true) {
+      LIC_OK = true
+      licFailStreak = 0
+      return
+    }
+    // 服务端明确拒绝（过期/作废/token 无效）立即生效
+    LIC_OK = false
+    licFailStreak = 0
+  } catch {
+    // 网络抖动不立刻锁死，连续 3 次失败才判定失效
+    licFailStreak += 1
+    if (licFailStreak >= 3) LIC_OK = false
+  }
+}
+
 const LIC = (() => {
   const l = cfg.license
   if (!l || !l.publicKey || !l.card) return null
@@ -168,6 +197,14 @@ const LIC = (() => {
   }
   return payload
 })()
+
+if (cfg.license && cfg.license.mode === 'server') {
+  await verifyOnline()
+  if (!LIC_OK) { console.error('license server verify failed'); process.exit(1) }
+  setInterval(verifyOnline, 10 * 60 * 1000).unref?.()
+} else if (cfg.license && cfg.license.mode === 'server') {
+  setTimeout(verifyOnline, 1000)
+}
 
 const defense = Object.assign({ enabled: false, autoBan: false, maxPerCycle: 10, ttl: '24h', autoInstall: false, dryRun: true }, cfg.defense || {})
 const SETUP_DONE = new Set()
@@ -419,6 +456,7 @@ const server = createServer(async (req, res) => {
     const allowed = ip === '127.0.0.1' || (LIC.ips || []).includes(ip) || wl.includes(ip)
     if (!allowed) { res.writeHead(403); res.end('IP not authorized'); return }
   }
+  if (cfg.license && cfg.license.mode === 'server' && !LIC_OK) { res.writeHead(403); res.end('license invalid'); return }
   if (url.pathname === '/api/whitelist' && req.method === 'POST') {
     if (!fullish(req, params, url)) { res.writeHead(403); res.end('token required'); return }
     const ip = String(params.ip || '')

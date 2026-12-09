@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { BlueStore } from '../lib/store.js'
 import { apply as applyHost } from '../lib/ui.js'
 import { writeBindings } from '../lib/bindings.js'
+import { otlpAuthorized } from '../lib/otlp.js'
 
 const root = fileURLToPath(new URL('../.tmp/ui-test', import.meta.url))
 rmSync(root, { recursive: true, force: true })
@@ -64,6 +65,17 @@ const noHeader = await callApi({ op: 'overview', session: 'S1' }, { 'x-blue-cons
 if (noHeader.status !== 403) throw new Error('缺少控制台头应被拒绝')
 const crossSite = await callApi({ op: 'overview', session: 'S1' }, { 'sec-fetch-site': 'cross-site' })
 if (crossSite.status !== 403) throw new Error('跨站 fetch 应被拒绝')
+
+process.env.BLUE_ALLOWED_HOSTS = 'console.example'
+const allowedExtra = await callApi({ op: 'overview', session: 'S1' }, { host: 'console.example:51074', origin: 'http://console.example:51074' })
+if (allowedExtra.status !== 200) throw new Error('BLUE_ALLOWED_HOSTS 放行失败')
+delete process.env.BLUE_ALLOWED_HOSTS
+
+process.env.BLUE_OTLP_TOKEN = 'otlp-token-123'
+if (!otlpAuthorized({ authorization: 'Bearer otlp-token-123' })) throw new Error('OTLP token 应通过')
+if (otlpAuthorized({ authorization: 'Bearer otlp-token-124' })) throw new Error('错误 OTLP token 应拒绝')
+if (otlpAuthorized({ 'x-blue-token': 'short' })) throw new Error('长度不符的 OTLP token 应拒绝')
+delete process.env.BLUE_OTLP_TOKEN
 
 const overview = await callApi({ op: 'overview', session: 'S1' })
 if (overview.status !== 200 || !overview.body.ok || overview.body.engagement.name !== '控制台测试') {
