@@ -276,8 +276,13 @@ $DSH_HOME/blue/
 
 ## Star History
 
-<a href="https://star-history.com/#FGCGDroid/blue&Date">
-  <img src="https://api.star-history.com/svg?repos=FGCGDroid/blue&type=Date&theme=dark" alt="Star History" width="100%" />
+
+<a href="https://www.star-history.com/?type=date&repos=FGCGDroid%2Fblue">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=FGCGDroid/blue&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=FGCGDroid/blue&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=FGCGDroid/blue&type=date&legend=top-left" />
+ </picture>
 </a>
 
 ## 贡献者
