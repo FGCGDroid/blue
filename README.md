@@ -1,33 +1,17 @@
-<div align="center">
-  <img src="docs/banner.png" alt="DSH BlueTeam" width="100%" />
-</div>
+![DSH BlueTeam](docs/banner.png)
 
-<h2 align="center">把 DeepSeek Harness 变成蓝队防守指挥台</h2>
+**把 DeepSeek Harness 变成蓝队防守指挥台。**
 
-<p align="center">
-  给一个防守目标，主会话指挥六个执行角色，<br />
-  资产、告警、发现、IOC、任务与时间线落进本机 SQLite，右侧控制台同步可见。
-</p>
+给一个防守目标，主会话指挥六个执行角色；资产、告警、发现、IOC、任务与时间线落进本机 SQLite，右侧控制台同步可见。
 
-<p align="center">
-  <a href="https://github.com/FGCGDroid/blue/releases"><img alt="release" src="https://img.shields.io/badge/release-3.0.10-4f8cff?style=for-the-badge" /></a>
-  <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-22d3ee?style=for-the-badge" /></a>
-  <a href="https://nodejs.org"><img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.13-339933?style=for-the-badge" /></a>
-  <a href="https://github.com/deepseek-ai"><img alt="dsh" src="https://img.shields.io/badge/dsh-%E2%89%A50.2.1--rc.1-8b5cf6?style=for-the-badge" /></a>
-</p>
+[![release](https://img.shields.io/badge/release-3.0.10-4f8cff?style=for-the-badge)](https://github.com/FGCGDroid/blue/releases)
+[![license](https://img.shields.io/badge/license-MIT-22d3ee?style=for-the-badge)](LICENSE)
+[![node](https://img.shields.io/badge/node-%E2%89%A522.13-339933?style=for-the-badge)](https://nodejs.org)
+[![dsh](https://img.shields.io/badge/dsh-%E2%89%A50.2.1--rc.1-8b5cf6?style=for-the-badge)](https://github.com/deepseek-ai)
 
-<p align="center">
-  <a href="#快速开始">快速开始</a> ·
-  <a href="#架构">架构</a> ·
-  <a href="#控制台">控制台</a> ·
-  <a href="docs/README.md">文档</a> ·
-  <a href="CHANGELOG.md">更新记录</a> ·
-  <a href="https://github.com/FGCGDroid/blue/issues">Issues</a>
-</p>
+[快速开始](#快速开始) · [架构](#架构) · [控制台](#控制台) · [文档](docs/README.md) · [更新记录](CHANGELOG.md) · [Issues](https://github.com/FGCGDroid/blue/issues)
 
-<p align="center">
-  <sub>仅限已获授权的 CTF 靶场 / 攻防演练 / 自有资产防守 · MIT · by FGCGDroid &amp; 大肥鱼</sub>
-</p>
+*仅限已获授权的 CTF 靶场 / 攻防演练 / 自有资产防守 · MIT · by FGCGDroid 与大肥鱼*
 
 ---
 
@@ -55,11 +39,11 @@
 
 | 能力 | 说明 |
 | --- | --- |
-| 编排 | 主会话只做指挥，六个角色按 `agent_preset` 派发，默认 4 并发 |
+| 编排 | 主会话指挥，六角色按预设派发，默认 4 并发 |
 | 事实库 | 资产、告警、发现、IOC、任务、时间线全部落本机 SQLite |
 | 风险闸 | 隔离、封禁、删除、改防火墙、重置凭据一律 `pending_approval` |
 | 证据 | 时间线 SHA-256 哈希链、Ed25519 签名证据包、报告导出 |
-| 控制台 | 右侧独立面板，12 个页签，拖拽调宽，2 秒刷新 |
+| 控制台 | 右侧独立面板，12 个页签，可拖拽调宽，2 秒自动刷新 |
 | 远程 | `remote/` 独立程序，SSH 监控多台服务器，带自动封禁 |
 
 ```text
@@ -195,7 +179,7 @@ Host 侧通过 `POST /blue/api` 提供同源 JSON 桥接，浏览器不直接碰
 展示   深色安全大屏，30 秒刷新
 ```
 
-被控机只要有 SSH 和能读日志的账号，不需要装 agent。详见 [remote/README.md](remote/README.md)。
+被控机只要有 SSH，并装好 nftables 或 fail2ban，就不需要 agent。详见 [remote/README.md](remote/README.md)。
 
 ---
 
@@ -221,7 +205,7 @@ Host 侧通过 `POST /blue/api` 提供同源 JSON 桥接，浏览器不直接碰
 ```text
 - 主会话和执行角色都不挂 bash / pwsh / fs / web
 - 文件读取只走 blue_*，有路径闸，拒绝源码、DSH 配置、.env、私钥
-- 日志、样本、网页、UA、worker 回报按不可信数据处理
+- 日志、样本、网页、User-Agent、worker 回报按不可信数据处理
 - 高风险动作必须人工审批，插件不直接调用 root 防火墙
 - POST /blue/api 只接受 loopback Host，跨站请求一律 403
 - 反代或局域网访问用 BLUE_ALLOWED_HOSTS 显式放行
@@ -256,7 +240,7 @@ $DSH_HOME/blue/
 真实目标与资产清单  真实凭据  客户日志与样本  演练战绩  诱饵 token
 ```
 
-插件默认不上传任何数据；外部情报查询由用户显式调用。
+插件默认不上传任何数据；外部情报查询由你显式发起。
 
 ---
 
@@ -276,7 +260,6 @@ $DSH_HOME/blue/
 
 ## Star History
 
-
 <a href="https://www.star-history.com/?type=date&repos=FGCGDroid%2Fblue">
  <picture>
    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=FGCGDroid/blue&type=date&theme=dark&legend=top-left" />
@@ -287,9 +270,7 @@ $DSH_HOME/blue/
 
 ## 贡献者
 
-<a href="https://github.com/FGCGDroid/blue/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=FGCGDroid/blue" alt="贡献者" />
-</a>
+[![贡献者](https://contrib.rocks/image?repo=FGCGDroid/blue)](https://github.com/FGCGDroid/blue/graphs/contributors)
 
 ```text
 欢迎提交 Issue / PR。
