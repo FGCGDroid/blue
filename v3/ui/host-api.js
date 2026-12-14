@@ -171,8 +171,10 @@ export async function handleApi(ctx, store, request = {}) {
       const buf = Buffer.from(await dl.arrayBuffer())
       const file = join(tmpdir(), 'dsh-blue-team-mode-' + latest + '.tgz')
       writeFileSync(file, buf)
+      const profile = String(process.env.DSH_PROFILE || 'desktop')
+      const cmd = process.platform === 'win32' ? 'dsh.cmd' : 'dsh'
       const result = await new Promise((resolve) => {
-        const child = spawn('dsh.cmd', ['plugin', '--profile', 'desktop', 'add', file], { cwd: homedir(), shell: true })
+        const child = spawn(cmd, ['plugin', '--profile', profile, 'add', file], { cwd: homedir(), shell: true })
         let output = ''
         const timer = setTimeout(() => { child.kill(); resolve({ ok: false, error: 'install timeout', output }) }, 180000)
         child.stdout.on('data', (d) => { output += String(d) })
@@ -180,7 +182,12 @@ export async function handleApi(ctx, store, request = {}) {
         child.on('close', (code) => { clearTimeout(timer); resolve({ ok: code === 0, code, output: output.slice(-800), file }) })
         child.on('error', (e) => { clearTimeout(timer); resolve({ ok: false, error: String(e.message || e), output }) })
       })
-      return { ...result, current, latest }
+      let installed = ''
+      try {
+        const pkgPath = join(homedir(), '.dsh', 'profiles', profile, 'node_modules', 'dsh-blue-team-mode', 'package.json')
+        installed = String(JSON.parse(readFileSync(pkgPath, 'utf8')).version || '')
+      } catch { installed = '' }
+      return { ...result, current, latest, profile, installed, needRestart: result.ok === true }
     } catch (e) {
       const msg = String(e && e.message ? e.message : e)
       return { ok: false, error: /timeout|abort/i.test(msg) ? '更新源连接超时，请稍后重试' : msg }

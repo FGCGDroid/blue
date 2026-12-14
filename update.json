@@ -1,6 +1,6 @@
 {
-  "version": "3.0.9",
-  "url": "https://github.com/FGCGDroid/blue/releases/tag/v3.0.9",
-  "asset": "https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.9/releases/dsh-blue-team-mode-3.0.9.tgz",
-  "notes": "3.0.9：修复误加依赖导致安装失败；兼容旧版控制台缓存"
+  "version": "3.0.10",
+  "url": "https://github.com/FGCGDroid/blue/releases/tag/v3.0.10",
+  "asset": "https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.10/releases/dsh-blue-team-mode-3.0.10.tgz",
+  "notes": "3.0.10：修复控制台停靠偏移、超屏"
 }
