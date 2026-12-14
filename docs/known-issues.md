@@ -39,13 +39,14 @@ github.com/.../releases/download → objects.githubusercontent.com
 
 处理：更新按钮下载走 `cdn.jsdelivr.net`，GitHub Release 只做留档。
 
-## 3. jsDelivr 分支缓存会读到旧 update.json
+## 3. 更新检查不读分支上的 update.json
 
 ```text
-@3.0-dev 分支缓存约 12 小时
+检查更新：api.github.com/.../releases/latest（60 秒缓存）
+下载 tgz：cdn.jsdelivr.net 固定 tag 路径
 ```
 
-处理：update.json 只从 `raw.githubusercontent.com` 读，jsDelivr 只用于下载按 tag 固定的 tgz。
+处理：`update.json` 只是兼容清单，不参与更新按钮判断；不要把更新检查改回读分支文件，避免 CDN 约 12 小时缓存读到旧版本。
 
 ## 4. 隧道会断，agent 会卡
 

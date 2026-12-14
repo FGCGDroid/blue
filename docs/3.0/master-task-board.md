@@ -1,6 +1,6 @@
 # 3.0 总任务板（历史归档）
 
-> **历史文档**：3.0 已发布，当前 3.0.7。本文中的 beta 状态、待重启、待验证项均为当时记录，不代表现状。
+> **历史文档**：3.0 已发布，当前版本见根目录 `README.md`。本文中的 beta 状态、待重启、待验证项均为当时记录，不代表现状。
 
 > **2026-11-19 01:27：业务库已按指挥官选择 C 清空。**
 > `engagements/assets/alerts/findings/tasks/incidents/decoys/telemetry/rules/controls/anchors/timeline` 全为 0。

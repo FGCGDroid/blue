@@ -4,7 +4,9 @@
 > 分支：`3.0-dev`
 > 入口：`v3/index.js`
 > 规模：132 个 JS；23 个工具组；73/73 个工具已注册（现有 66 + 新增 7）
-> 说明：3.0 代码与 2.0 `lib/` 并行，暂不写入 npm `files`，也不改 `cordis.patch.yml`。
+> 说明：3.0 代码与 2.0 `lib/` 并行；`v3/` 已写入 `package.json` 的 `files`，`cordis.patch.yml` 的入口仍指向 `lib/*`。
+>
+> **历史快照**：本页写于 v3 M5 阶段，下文「下一步」的 2026-12 / 2027-01 排期是当时计划；3.0.0 实际已于 2026-11-25 发布，当前版本以根目录 `package.json` / `README.md` 为准。
 
 ## 这是什么
 
@@ -178,7 +180,7 @@ tools 里不能出现 SQL 字符串
 
 完整计划见 [`../docs/3.0/fast-track.md`](../docs/3.0/fast-track.md)。
 
-## 不要做
+## 当时不要做的事（历史约束，部分已不适用）
 
 ```text
 不要把 v3 接进 cordis.patch.yml
