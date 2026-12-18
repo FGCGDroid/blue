@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.11 — 2026-12-18
+
+### Fixed
+
+- 控制台「导入内置打法」报「未知 op：knowledgeSeed」：`lib/ui.js` 的 `/blue/api` 补上 `knowledgeSeed`、`knowledgeDefend`、`knowledgeList`，`overview` 带回 `knowledge`。
+- 打法库数据复用同一 `blue.db` 的 v3 `knowledge` 仓储（首次用到时惰性打开、退出时关闭）；`scripts/test-ui.mjs` 增加 seed 幂等、overview 返回打法库、知识条目生成防御任务的回归用例。
+
 ## 3.0.10 — 2026-12-09
 
 ### Fixed

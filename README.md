@@ -4,7 +4,7 @@
 
 给一个防守目标，主会话指挥六个执行角色；资产、告警、发现、IOC、任务与时间线落进本机 SQLite，右侧控制台同步可见。
 
-[![release](https://img.shields.io/badge/release-3.0.10-4f8cff?style=for-the-badge)](https://github.com/FGCGDroid/blue/releases)
+[![release](https://img.shields.io/badge/release-3.0.11-4f8cff?style=for-the-badge)](https://github.com/FGCGDroid/blue/releases)
 [![license](https://img.shields.io/badge/license-MIT-22d3ee?style=for-the-badge)](LICENSE)
 [![node](https://img.shields.io/badge/node-%E2%89%A522.13-339933?style=for-the-badge)](https://nodejs.org)
 [![dsh](https://img.shields.io/badge/dsh-%E2%89%A50.2.1--rc.1-8b5cf6?style=for-the-badge)](https://github.com/deepseek-ai)
@@ -76,7 +76,7 @@
 
 ```sh
 dsh plugin --profile desktop add \
-  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.10/releases/dsh-blue-team-mode-3.0.10.tgz
+  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.11/releases/dsh-blue-team-mode-3.0.11.tgz
 ```
 
 重启一次 `dsh web`，助手栏选择预设「蓝队防御模式」。

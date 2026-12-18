@@ -84,6 +84,23 @@ if (overview.status !== 200 || !overview.body.ok || overview.body.engagement.nam
   throw new Error('overview 失败：' + JSON.stringify(overview.body))
 }
 if (overview.body.alerts.length !== 1 || overview.body.assets.length !== 1) throw new Error('overview 数据不完整')
+if (!Array.isArray(overview.body.knowledge)) throw new Error('overview 缺少 knowledge 字段')
+
+// bug 回归：「导入内置打法」必须能命中 knowledgeSeed，且 overview 要带回打法库供控制台渲染。
+const seeded = await callApi({ op: 'knowledgeSeed', session: 'S1' })
+if (seeded.status !== 200 || !seeded.body.ok || !(seeded.body.total > 0)) {
+  throw new Error('knowledgeSeed 失败：' + JSON.stringify(seeded.body).slice(0, 300))
+}
+const afterSeed = await callApi({ op: 'overview', session: 'S1' })
+if (!Array.isArray(afterSeed.body.knowledge) || afterSeed.body.knowledge.length < seeded.body.total) {
+  throw new Error('overview 未返回已导入的打法库')
+}
+const seededAgain = await callApi({ op: 'knowledgeSeed', session: 'S1' })
+if (!seededAgain.body.ok || seededAgain.body.created !== 0) throw new Error('knowledgeSeed 应幂等')
+const defendable = afterSeed.body.knowledge.find((entry) => entry.defense && entry.defense.action !== 'na')
+if (!defendable) throw new Error('打法库中没有可生成防御任务的条目')
+const defended = await callApi({ op: 'knowledgeDefend', session: 'S1', entry: defendable.id })
+if (!defended.body.ok || !defended.body.task) throw new Error('knowledgeDefend 失败：' + JSON.stringify(defended.body).slice(0, 300))
 const uiIncident = store.addIncident(engagement.id, { title: '控制台案件', severity: 'high' })
 const updatedIncident = await callApi({ op: 'updateIncident', session: 'S1', incident: uiIncident.id, status: 'contained' })
 if (!updatedIncident.body.ok || updatedIncident.body.incident.status !== 'contained') throw new Error('updateIncident 失败')

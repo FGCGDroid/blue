@@ -1,4 +1,4 @@
-# 复刻插件：dsh-blue-team-mode 3.0.10
+# 复刻插件：dsh-blue-team-mode 3.0.11
 
 给要复刻 DSH 蓝队插件的人。不是网站，是插件本体。
 
@@ -61,13 +61,13 @@ dsh plugin add .
 
 ```bash
 npm pack
-dsh plugin add dsh-blue-team-mode-3.0.10.tgz
+dsh plugin add dsh-blue-team-mode-3.0.11.tgz
 ```
 
 ### 方式三：从 Release
 
 ```text
-GitHub Release 下载 dsh-blue-team-mode-3.0.10.tgz
+GitHub Release 下载 dsh-blue-team-mode-3.0.11.tgz
 dsh plugin add <tgz>
 ```
 

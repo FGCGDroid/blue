@@ -1,14 +1,14 @@
 # 发布流程（3.0）
 
-> 最后更新：2026-12-14，对应 3.0.10
+> 最后更新：2026-12-18，对应 3.0.11
 > **npm 已停用**：作者 npm 账号被封，无法登录和发布；3.x 只走 GitHub Release + jsDelivr。
 
 ## 当前发布状态
 
 ```text
-稳定版：3.0.10
+稳定版：3.0.11
 npm latest：2.0.0（冻结，不再更新）
-GitHub Release：v3.0.10
+GitHub Release：v3.0.11
 更新分发：cdn.jsdelivr.net/gh/FGCGDroid/blue@vX.Y.Z/releases/*.tgz
 分支：main（3.0-dev / 2.0-dev 为历史开发线）
 ```

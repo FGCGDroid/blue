@@ -1,6 +1,6 @@
 {
-  "version": "3.0.10",
-  "url": "https://github.com/FGCGDroid/blue/releases/tag/v3.0.10",
-  "asset": "https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.10/releases/dsh-blue-team-mode-3.0.10.tgz",
-  "notes": "3.0.10：修复控制台停靠偏移、超屏"
+  "version": "3.0.11",
+  "url": "https://github.com/FGCGDroid/blue/releases/tag/v3.0.11",
+  "asset": "https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.11/releases/dsh-blue-team-mode-3.0.11.tgz",
+  "notes": "3.0.11：修复控制台「导入内置打法」报未知 op：knowledgeSeed"
 }
