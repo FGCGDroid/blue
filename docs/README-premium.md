@@ -4,7 +4,7 @@
 
 **把 DeepSeek Harness 变成一张蓝队防守指挥台。**
 
-[![Release](https://img.shields.io/badge/release-3.0.11-4f8cff?style=flat-square)](https://github.com/FGCGDroid/blue/releases)
+[![Release](https://img.shields.io/badge/release-3.0.12-4f8cff?style=flat-square)](https://github.com/FGCGDroid/blue/releases)
 [![License](https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A522.13-339933?style=flat-square)](https://nodejs.org)
 [![DSH](https://img.shields.io/badge/dsh-%E2%89%A50.2.1--rc.1-8b5cf6?style=flat-square)](https://github.com/deepseek-ai)
@@ -18,7 +18,7 @@
 
 ```text
 作者    FGCGDroid · 大肥鱼
- 当前    3.0.11（2026-12-18）
+ 当前    3.0.12（2026-12-18）
 状态    3.0 已发布，维护暂停：Issue / PR 可能延迟
 ```
 
@@ -127,7 +127,7 @@ T+30    处置完成，报告生成，证据包签名，时间线可核验
 
 ```sh
 dsh plugin --profile desktop add \
-  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.11/releases/dsh-blue-team-mode-3.0.11.tgz
+  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.12/releases/dsh-blue-team-mode-3.0.12.tgz
 ```
 
 装完重启一次 `dsh web`，在助手栏选择预设 **蓝队防御模式**。
@@ -158,7 +158,7 @@ cp -r "$DSH_HOME/blue" "$DSH_HOME/blue.backup.$(date +%s)"
 
 # 2. 安装 3.x
 dsh plugin --profile desktop add \
-  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.11/releases/dsh-blue-team-mode-3.0.11.tgz
+  https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.12/releases/dsh-blue-team-mode-3.0.12.tgz
 
 # 3. 启动 dsh web
 ```
@@ -176,7 +176,7 @@ node node_modules/dsh-blue-team-mode/scripts/rollback-v3.mjs
 ```sh
 # 本地 tarball
 npm pack --pack-destination dist
-dsh plugin --profile desktop add ./dist/dsh-blue-team-mode-3.0.11.tgz
+dsh plugin --profile desktop add ./dist/dsh-blue-team-mode-3.0.12.tgz
 
 # 源码目录
 dsh plugin --profile desktop add .

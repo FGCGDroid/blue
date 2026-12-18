@@ -1,14 +1,14 @@
 # 发布流程（3.0）
 
-> 最后更新：2026-12-18，对应 3.0.11
+> 最后更新：2026-12-18，对应 3.0.12
 > **npm 已停用**：作者 npm 账号被封，无法登录和发布；3.x 只走 GitHub Release + jsDelivr。
 
 ## 当前发布状态
 
 ```text
-稳定版：3.0.11
+稳定版：3.0.12
 npm latest：2.0.0（冻结，不再更新）
-GitHub Release：v3.0.11
+GitHub Release：v3.0.12
 更新分发：cdn.jsdelivr.net/gh/FGCGDroid/blue@vX.Y.Z/releases/*.tgz
 分支：main（3.0-dev / 2.0-dev 为历史开发线）
 ```
@@ -29,7 +29,7 @@ GitHub Release：v3.0.11
 ```bash
 # 1. 改版本号：package.json、package-lock.json、update.json
 #    同时同步 README.md / docs/ 里写死的当前版本号与 CHANGELOG.md
-VERSION=3.0.11   # 替换成本次版本号
+VERSION=3.0.12   # 替换成本次版本号
 
 # 2. 打包（prepack 会自动运行 node scripts/build.mjs）
 mkdir -p dist

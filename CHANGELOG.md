@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.12 — 2026-12-18
+
+### Fixed
+
+- 控制台余下 7 个「未知 op」：`protectStart`、`remoteInfo`、`remotePrepare`、`remoteSetup`、`remoteTest`、`remoteUnattended`、`remoteUnban`。这些 op 委托到 v3 host-api 实现（复用同一个 `blue.db` 的 v3 store，按需创建 `blueRemote` 服务），并把 v3 的会话绑定同步回本地 bindings 文件。
+- `scripts/test-ui.mjs` 增加保护向导与远程配置/审批/校验路径的回归覆盖（不触发真实 SSH）。
+
 ## 3.0.11 — 2026-12-18
 
 ### Fixed

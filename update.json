@@ -1,6 +1,6 @@
 {
-  "version": "3.0.11",
-  "url": "https://github.com/FGCGDroid/blue/releases/tag/v3.0.11",
-  "asset": "https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.11/releases/dsh-blue-team-mode-3.0.11.tgz",
-  "notes": "3.0.11：修复控制台「导入内置打法」报未知 op：knowledgeSeed"
+  "version": "3.0.12",
+  "url": "https://github.com/FGCGDroid/blue/releases/tag/v3.0.12",
+  "asset": "https://cdn.jsdelivr.net/gh/FGCGDroid/blue@v3.0.12/releases/dsh-blue-team-mode-3.0.12.tgz",
+  "notes": "3.0.12：修复控制台余下 7 个未知 op：protectStart / remote*"
 }

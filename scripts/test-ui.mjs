@@ -154,6 +154,40 @@ if (stale.status !== 400 || !String(stale.body.error).includes('已不存在')) 
 }
 writeBindings(root, { S1: engagement.id })
 
+// bug 回归：「开始保护」与远程防御相关 op 走 v3 host-api，不得再报未知 op。
+const protectedStart = await callApi({ op: 'protectStart', session: 'S-PROTECT', target: '10.0.0.5' })
+if (protectedStart.status !== 200 || !protectedStart.body.ok || !protectedStart.body.engagement?.id) {
+  throw new Error('protectStart 失败：' + JSON.stringify(protectedStart).slice(0, 400))
+}
+const protectSnapshot = await callApi({ op: 'overview', session: 'S-PROTECT' })
+if (!protectSnapshot.body.engagement || protectSnapshot.body.engagement.id !== protectedStart.body.engagement.id) {
+  throw new Error('protectStart 后会话未绑定到新目标')
+}
+const rinfo0 = await callApi({ op: 'remoteInfo', session: 'S-PROTECT' })
+if (rinfo0.status !== 200 || !rinfo0.body.ok || rinfo0.body.available !== true) {
+  throw new Error('remoteInfo 失败：' + JSON.stringify(rinfo0).slice(0, 300))
+}
+const unban0 = await callApi({ op: 'remoteUnban', session: 'S-PROTECT', ip: '' })
+if (unban0.status !== 200 || unban0.body.ok !== false || String(unban0.body.error || '').includes('未知 op')) {
+  throw new Error('remoteUnban 未实现或异常：' + JSON.stringify(unban0).slice(0, 300))
+}
+const fakeKey = fileURLToPath(new URL('../.tmp/ui-test/fake-key', import.meta.url))
+writeFileSync(fakeKey, 'test-only')
+const rsetup = await callApi({ op: 'remoteSetup', session: 'S-PROTECT', host: '10.0.0.5', user: 'root', key_path: fakeKey, port: 22 })
+if (rsetup.status !== 200 || !rsetup.body.ok || rsetup.body.host !== '10.0.0.5') {
+  throw new Error('remoteSetup 失败：' + JSON.stringify(rsetup).slice(0, 300))
+}
+const rinfo1 = await callApi({ op: 'remoteInfo', session: 'S-PROTECT' })
+if (!rinfo1.body.ssh || rinfo1.body.ssh.host !== '10.0.0.5') throw new Error('remoteInfo 未反映已保存配置')
+const rtest = await callApi({ op: 'remoteTest', session: 'S-PROTECT', host: '10.0.0.5', user: 'root', key_path: '', port: 22 })
+if (rtest.status !== 200 || String(rtest.body.error || '').includes('未知 op')) throw new Error('remoteTest 未实现')
+const rprepare = await callApi({ op: 'remotePrepare', session: 'S-PROTECT', host: '10.0.0.5' })
+if (rprepare.status !== 200 || !rprepare.body.ok || !rprepare.body.task) throw new Error('remotePrepare 失败')
+const runatt = await callApi({ op: 'remoteUnattended', session: 'S-PROTECT', host: '10.0.0.5', allow_ips: [], collector_url: 'http://127.0.0.1:9080' })
+if (runatt.status !== 400 || !String(runatt.body.error || '').includes('白名单')) {
+  throw new Error('remoteUnattended 未执行白名单校验：' + JSON.stringify(runatt).slice(0, 300))
+}
+
 /* —— Client 注册逻辑 —— */
 const bodies = []
 const ReactStub = {
