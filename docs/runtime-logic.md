@@ -74,13 +74,21 @@ timeline      时间线
 
 ```text
 overview        快照
+knowledgeSeed   导入内置打法（幂等）
+knowledgeDefend 为打法条目生成低风险防御任务
+knowledgeList   打法库列表
+protectStart    开始保护向导（建目标 + 资产 + 导入打法）
+remoteInfo / remoteSetup / remoteTest / remotePrepare / remoteUnattended / remoteUnban
+                远程防御：读配置、保存 SSH、测试连通、生成审批、无人值守上线、清空封禁
 collectorStart  重启采集
 approveTask     审批高风险任务
 checkUpdate     查更新
 updateInstall   下载安装
 ```
 
-前端在 `lib/client.js`，右侧常驻面板，页签有概览、资产、告警、发现、IOC、任务、知识库、覆盖度。顶栏那个「检查更新」走的是 GitHub API 加 jsDelivr，因为 GitHub 的 Release 下载域名在国内经常超时。
+`lib/ui.js` 是 `/blue/api` 的主入口。3.0.11 起 `knowledge*` 复用同一个 `blue.db` 的 v3 knowledge 仓储；3.0.12 起 `protectStart` 与 `remote*` 委托给 `v3/ui/host-api.js`（按需创建 `blueRemote`），并把 v3 的会话绑定同步回 `session-bindings.json`。
+
+前端在 `lib/client.js`，右侧常驻面板：态势、处置（告警/发现/案件/任务）、资产（资产/IOC/图谱）、防护（防线/打法库/诱饵）、远程防御、记录（时间线/报告）——6 个一级页签、12 个子页签。顶栏那个「检查更新」走的是 GitHub API 加 jsDelivr，因为 GitHub 的 Release 下载域名在国内经常超时。
 
 ## 自主循环
 
@@ -122,6 +130,8 @@ blue-worker-hardening 加固
 
 `knowledge_entries` 里每条规则有 `technique` 和 `variant` 两个字段。`classify.js` 根据标题、路径、状态码去猜打法分类，后台覆盖度矩阵按 ATT&CK 技术展示命中和缺口。
 
+控制台的「导入内置打法」走 `knowledgeSeed`（幂等，不累加 `hits`），「生成防御任务」走 `knowledgeDefend`。
+
 ## 更新
 
 `checkUpdate` 请求 `api.github.com/.../releases/latest`，拿 tag 和当前版本比，结果缓存 60 秒。`updateInstall` 从 `cdn.jsdelivr.net` 下载对应 tag 的 tgz，写到临时目录，然后 `dsh plugin add`。装完不自动重启，需要用户自己重启一次 DSH。
@@ -130,7 +140,7 @@ blue-worker-hardening 加固
 
 ```text
 DSH 启动
-装四个插件
+加载插件行（blue-mode / store / ui）+ 预设声明
 store 打开数据库
 index 同步技能
 collector 启动

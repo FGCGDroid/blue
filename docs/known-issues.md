@@ -21,6 +21,20 @@ Host 必须是 127.0.0.1 / localhost / ::1，否则 403。
 反向代理、局域网 IP、容器映射访问 DSH 时控制台打不开。
 解决：BLUE_ALLOWED_HOSTS=你的域名,IP 显式放行。
 ```
+
+## 0.2 控制台 op 缺口（3.0.11 / 3.0.12 修复）
+
+```text
+3.0.10 及以前的 3.0 包：lib/client.js 已有打法库、开始保护、远程防御的按钮，
+但实际挂载的 lib/ui.js /blue/api 还是 2.0 的实现，这些 op 只存在于没有挂载的
+v3/ui/host-api.js → 点击报「未知 op：knowledgeSeed / protectStart / remote*」。
+
+3.0.11  knowledgeSeed / knowledgeDefend / knowledgeList，overview 带回 knowledge
+3.0.12  protectStart 与 remoteInfo / remoteSetup / remoteTest /
+        remotePrepare / remoteUnattended / remoteUnban 委托到 v3 host-api
+回归：node scripts/test-ui.mjs
+```
+
 ## 1. npm 已不可用
 
 ```text

@@ -26,8 +26,8 @@ DSH Host
 | 插件入口 | `lib/index.js` | 打开 store、注册服务、挂载 tools/ui |
 | 工具层 | `lib/tools.js` | 66 个 `blue_*` 工具 |
 | 事实库 | `lib/store.js` | SQLite schema、CRUD、审计链 |
-| 控制台 API | `lib/ui.js` | `/blue/api`、`/blue/otlp/v1/logs`、snapshot |
-| 前端 | `lib/client.js` | 12 个页签、表单、动作 |
+| 控制台 API | `lib/ui.js` | `/blue/api`、`/blue/otlp/v1/logs`、snapshot；3.0.11+ 知识库与 3.0.12+ 保护/远程 op 委托 `v3/ui/host-api.js` |
+| 前端 | `lib/client.js` | 6 个一级页签 / 12 个子页签、表单、动作 |
 | 预设 | `presets/blue/*` | 主指挥官 + 六个执行角色 |
 | 生成补丁 | `cordis.patch.yml` | 由 `scripts/build.mjs` 生成 |
 | 规划 | `lib/plan.js` | 风险分类、候选任务 |
@@ -147,7 +147,7 @@ blue_evidence_export
 
 ## 五、数据库
 
-17 张表：
+19 张表（v3 在 2.0 的 17 张上新增 `knowledge_entries`、`artifacts`）：
 
 ```text
 meta
@@ -167,6 +167,8 @@ controls
 audit_anchors
 response_actions
 detection_rules
+knowledge_entries
+artifacts
 ```
 
 关键关系：
